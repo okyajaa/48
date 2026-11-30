@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c8102e">
+<title>JKT48 Replay Center</title>
+<style>
+:root{--red:#c8102e;--red2:#ed1c3b;--bg:#0d0d10;--panel:#17171c;--panel2:#202027;--line:#303038;--muted:#a5a5af;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{height:64px;background:#111115;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.logo{width:38px;height:38px;border-radius:11px;background:var(--red);display:grid;place-items:center;font-weight:900}.brand small{display:block;color:#bbb;font-size:10px;letter-spacing:2px;margin-top:3px}.top-spacer{flex:1}.top button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--red);color:white;font-weight:700}.ghost{background:var(--panel2)!important;border:1px solid var(--line)!important}.layout{display:flex;min-height:calc(100vh - 64px)}aside{width:245px;background:#121216;border-right:1px solid var(--line);padding:18px 12px;flex-shrink:0}.side-label{font-size:10px;color:#888;letter-spacing:1.5px;font-weight:800;padding:12px 10px 7px}.nav{width:100%;border:0;background:transparent;color:#ddd;text-align:left;padding:12px;border-radius:9px;margin:2px 0;display:flex;gap:10px;align-items:center}.nav:hover,.nav.active{background:#35151d;color:white}.nav.active{border-left:3px solid var(--red2)}main{padding:24px;width:100%;max-width:1500px;margin:auto}.hero{background:linear-gradient(110deg,rgba(200,16,46,.94),rgba(74,8,22,.8)),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1500&q=80') center/cover;border-radius:18px;padding:34px;min-height:190px;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px}.hero p{margin:0;color:#f6dfe3}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:20px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#292930;display:block}.card-body{padding:12px}.card h3{font-size:14px;line-height:1.4;margin:0 0 7px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.card .btn{width:100%;padding:9px}.empty{border:1px dashed #444;border-radius:12px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}.page{display:none}.page.active{display:block}.form-wrap{max-width:430px;margin:30px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.field{margin:13px 0}.field label{display:block;font-size:12px;color:#ccc;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;background:#101014;color:white;border:1px solid #393942;border-radius:9px;padding:12px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--red)}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.notice{background:#2b171c;border:1px solid #62303b;padding:12px;border-radius:9px;color:#f5cbd2;font-size:13px;margin:12px 0}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:12px}.stat b{display:block;font-size:25px;margin-top:7px}.table-wrap{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:#bbb;background:#202027}.player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.hidden{display:none!important}.footer{text-align:center;color:#777;font-size:12px;padding:35px 10px}.mobile-menu{display:none}
+.watch-choice{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.watch-choice .btn{flex:1;min-width:150px}
+.video-modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.video-modal.open{display:flex}.video-box{width:min(900px,100%);max-height:95vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.video-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.video-top h3{margin:0;font-size:16px}.close-btn{background:transparent;border:1px solid var(--line);color:#fff;border-radius:8px;padding:7px 10px}.comments{margin-top:18px}.comment-form{display:flex;gap:8px;margin:10px 0}.comment-form input{flex:1;background:#101014;color:#fff;border:1px solid #393942;border-radius:9px;padding:10px}.comment{padding:10px 0;border-bottom:1px solid var(--line)}.comment b{font-size:13px}.comment small{display:block;color:var(--muted);margin-top:3px}.comment p{margin:5px 0 0;font-size:13px}.like-btn.liked{background:#6d1728!important}.notif-wrap{position:relative}.notif-btn{position:relative}.notif-badge{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;border-radius:20px;background:#ff375f;color:#fff;font-size:10px;display:none;place-items:center}.notif-list{position:absolute;right:0;top:48px;width:min(360px,88vw);max-height:420px;overflow:auto;background:#18181e;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 15px 40px #0008;display:none}.notif-list.open{display:block}.notif-item{padding:10px;border-bottom:1px solid var(--line);font-size:12px}.notif-item.unread{background:#2b171c}.notif-item small{display:block;color:var(--muted);margin-top:4px}
+
+.idn-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.live-dot{width:9px;height:9px;border-radius:50%;background:#ff3158;display:inline-block;box-shadow:0 0 10px #ff3158}.live-card{position:relative}.live-card:before{content:"LIVE";position:absolute;top:9px;left:9px;background:#e50932;color:#fff;font-size:10px;font-weight:900;padding:5px 8px;border-radius:6px;z-index:1;letter-spacing:.5px}.live-avatar{width:100%;aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#42121d,#1e1e26);font-size:38px;font-weight:900;color:#ffd9e0}.live-meta{font-size:11px;color:#ff8da0;margin:0 0 10px}.live-refresh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.live-refresh button{padding:8px 11px}.live-empty{grid-column:1/-1}.live-error{color:#ffd0d8;background:#2b171c;border:1px solid #62303b;border-radius:10px;padding:13px;font-size:13px;grid-column:1/-1}
+
+@media(max-width:760px){.layout{display:block}aside{display:none;position:fixed;z-index:8;top:64px;bottom:0;left:0;width:270px;box-shadow:15px 0 40px #0008}aside.open{display:block}main{padding:15px}.hero{padding:25px 20px;min-height:165px}.mobile-menu{display:inline-block}.top{padding:0 12px}.brand small{font-size:9px}.top .login-label{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:9px}.card h3{font-size:12px}.card p{font-size:11px}.section-head h2{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="ghost mobile-menu" onclick="toggleSidebar()" aria-label="Buka menu">☰</button>
+<div class="brand"><div class="logo">48</div><div>JKT48 REPLAY<small>VIDEO & OFFICIAL UPDATE CENTER</small></div></div>
+<div class="top-spacer"></div>
+<div id="notifWrap" class="notif-wrap hidden"><button class="ghost notif-btn" onclick="toggleNotifications()" aria-label="Notifikasi">🔔<span id="notifBadge" class="notif-badge">0</span></button><div id="notifList" class="notif-list"><div class="muted" style="padding:10px">Belum ada notifikasi.</div></div></div>
+<span id="userLabel" class="muted" style="font-size:12px"></span>
+<button id="loginTop" onclick="showPage('auth')"><span class="login-label">Login / Daftar</span> 👤</button>
+<button id="logoutTop" class="ghost hidden" onclick="logout()">Keluar</button>
+</header>
+<div class="layout">
+<aside id="sidebar">
+<div class="side-label">MENU UTAMA</div>
+<button class="nav active" data-page="home" onclick="showPage('home')">⌂　Beranda</button>
+ <button class="nav" data-page="idnLive" onclick="showPage('idnLive');loadIdnLive(true)">🔴　IDN LIVE NOW <span id="idnNavCount" style="margin-left:auto;color:#ff7189">0</span></button>
+<div id="dynamicMenus">
+<button class="nav" data-category="replay" onclick="showCategory('replay')">▶　REPLAY LIVE JKT48</button>
+<button class="nav" data-category="jktv" onclick="showCategory('jktv')">▣　JKT TV</button>
+<button class="nav" data-category="official" onclick="showCategory('official')">★　JKT48 OFFICIAL</button>
+</div>
+<div class="side-label">AKUN</div>
+<button class="nav" data-page="history" onclick="showPage('history')">◷　Riwayat tontonan</button>
+<button id="ownerNav" class="nav hidden" data-page="owner" onclick="showPage('owner')">⚙　Panel Owner</button>
+</aside>
+<main>
+<section id="home" class="page active">
+<div class="hero"><h1>JKT48 Replay Center</h1><p>Replay live member, JKT TV, dan video resmi dalam satu tempat.</p></div>
+<div class="section-head"><h2>Video terbaru</h2><span class="muted" id="videoCount">0 video</span></div>
+<div id="latestVideos" class="grid"><div class="empty">Hubungkan Supabase untuk memuat video.</div></div>
+<div class="footer">JKT48 Replay Center • Fan-made video directory. Pilih menonton langsung di web atau membuka video di YouTube.</div>
+</section>
+<section id="idnLive" class="page">
+ <div class="section-head"><div><h2>🔴 IDN LIVE NOW</h2><div class="idn-status"><span class="live-dot"></span><span id="idnStatus">Memeriksa siaran IDN...</span></div></div><button class="ghost" onclick="loadIdnLive(true)">↻ Perbarui</button></div>
+ <div id="idnLiveCards" class="grid"><div class="empty live-empty">Sedang memeriksa siapa yang live di IDN...</div></div>
+ <p class="muted" style="font-size:11px;margin-top:12px">Status diperiksa otomatis setiap 30 detik. Data diambil dari endpoint GraphQL IDN; ketersediaannya bergantung pada akses jaringan/CORS dari browser.</p>
+ </section>
+ <section id="category" class="page">
+<div class="section-head"><h2 id="categoryTitle">Video</h2><button class="ghost" onclick="showPage('home')">Kembali</button></div>
+<div id="categoryVideos" class="grid"></div>
+</section>
+<section id="history" class="page">
+<div class="section-head"><h2>Riwayat tontonan</h2></div>
+<div id="historyList" class="grid"><div class="empty">Riwayat tontonan tersimpan di perangkat ini.</div></div>
+</section>
+<section id="auth" class="page">
+<div class="form-wrap"><h2 id="authTitle">Login</h2><p class="muted" style="font-size:13px">Masuk untuk mengakses fitur JKT48 Replay Center.</p>
+<div class="field"><label>Username</label><input id="authUsername" autocomplete="username" placeholder="Masukkan username"></div>
+<div id="ownerHint" class="notice hidden">Username Owner terdeteksi. Masukkan password akun Owner.</div>
+<div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Masukkan password"></div>
+<div id="emailField" class="field hidden"><label>Email (untuk pendaftaran)</label><input id="authEmail" type="email" placeholder="nama@email.com"></div>
+<button class="btn" style="width:100%" id="authSubmit" onclick="login()">Login</button>
+<p class="muted" style="font-size:12px;margin-top:15px">Belum punya akun? <a href="#" onclick="toggleRegister();return false" style="color:#ff647d">Daftar pengguna</a></p>
+<div id="authMessage" class="muted" style="font-size:13px;margin-top:10px"></div></div>
+</section>
+<section id="owner" class="page">
+<div class="section-head"><div><h2>Panel Owner</h2><span class="muted">Kelola channel, menu, dan konten</span></div></div>
+<div class="admin-grid"><div class="stat">Total channel<b id="statChannels">0</b></div><div class="stat">Total video<b id="statVideos">0</b></div></div>
+<div class="section-head"><h2>Tambah channel YouTube</h2></div>
+<div class="form-wrap" style="max-width:none;margin:0">
+<div class="field"><label>Judul channel / nama menu</label><input id="chTitle" placeholder="Contoh: REPLAY LIVE JKT48"></div>
+<div class="field"><label>YouTube Channel ID atau URL channel</label><input id="chId" placeholder="Contoh: UCxxxxxxxxxxxxxxxx atau URL channel"></div>
+<div class="field"><label>Kategori</label><select id="chCategory"><option value="replay">REPLAY LIVE JKT48</option><option value="jktv">JKT TV</option><option value="official">JKT48 OFFICIAL</option><option value="custom">Menu channel baru</option></select></div>
+<div class="field"><label>Deskripsi (opsional)</label><textarea id="chDescription" rows="2" placeholder="Deskripsi channel"></textarea></div>
+<button class="btn" onclick="addChannel()">+ Tambahkan channel</button>
+</div>
+<div class="section-head"><h2>Daftar channel</h2></div><div id="channelTable" class="table-wrap">Belum ada data.</div>
+<div class="notice">Channel baru akan dibaca oleh sync-youtube-replays pada jadwal berikutnya. Sinkronisasi saat ini memakai YouTube RSS Feed (video terbaru yang tersedia), bukan import seluruh arsip lama. Jangan menaruh YouTube API key rahasia atau Supabase Service Role Key di file ini.</div>
+</section>
+</main>
+</div>
+<div id="videoModal" class="video-modal" onclick="if(event.target===this)closeVideoModal()">
+  <div class="video-box">
+    <div class="video-top"><h3 id="videoModalTitle">Video</h3><button class="close-btn" onclick="closeVideoModal()">✕</button></div>
+    <div id="videoPlayerArea"></div>
+    <div class="watch-choice"><button class="btn" onclick="watchOnWeb()">▶ Tonton di Web</button><button class="btn ghost" onclick="watchOnYouTube()">◉ Buka YouTube</button></div>
+    <div class="comments"><div class="section-head" style="margin:18px 0 8px"><h2>Komentar</h2><span id="likeCount" class="muted">0 suka</span></div>
+      <button id="likeBtn" class="btn ghost like-btn" onclick="toggleLike()">♡ Suka</button>
+      <div id="commentLoginHint" class="notice hidden">Login terlebih dahulu untuk memberi suka dan komentar.</div>
+      <div id="commentForm" class="comment-form hidden"><input id="commentInput" maxlength="500" placeholder="Tulis komentar sebagai pengguna login..."><button class="btn" onclick="submitComment()">Kirim</button></div>
+      <div id="commentsList"><div class="empty">Belum ada komentar.</div></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Isi dengan Project URL dan Publishable (anon) Key dari Supabase.
+// JANGAN gunakan service_role key di browser.
+const SUPABASE_URL = "https://cofxnllkqkcovoijilby.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Ex_76RLj8QyLZJj4i_PnpQ_vx2TTrup";
+const LOGIN_FUNCTION = "jkt-login";
+
+let sb = null, currentProfile = null, registering = false, allVideos = [], allChannels = [], currentVideo = null, realtimeChannel = null;
+let videoRenderState = {};
+const configured = !SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR_");
+if (window.supabase && configured) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id); if(page)page.classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
+ document.getElementById('sidebar').classList.remove('open');
+ if(id==='owner')loadOwnerData();
+}
+function showCategory(cat){
+ const names={replay:'REPLAY LIVE JKT48',jktv:'JKT TV',official:'JKT48 OFFICIAL',custom:'Channel lainnya'};
+ document.getElementById('categoryTitle').textContent=names[cat]||cat;
+ const videos=allVideos.filter(v=>{
+  const c=allChannels.find(x=>x.channel_id===v.source_channel);
+  return c && (cat==='custom' ? c.category==='custom' : c.category===cat);
+ });
+ renderVideos('categoryVideos',videos);
+ showPage('category');
+}
+function showChannel(channelId){
+ const channel=allChannels.find(c=>c.channel_id===channelId);
+ if(!channel)return;
+ document.getElementById('categoryTitle').textContent=channel.member_name;
+ renderVideos('categoryVideos',allVideos.filter(v=>v.source_channel===channelId));
+ showPage('category');
+}
+function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function videoCard(v){
+ const vid=v.youtube_video_id||'';
+ const thumb=v.thumbnail_url||`https://img.youtube.com/vi/${encodeURIComponent(vid)}/hqdefault.jpg`;
+ return `<article class="card"><img class="thumb" loading="lazy" src="${safeText(thumb)}" alt=""><div class="card-body"><h3>${safeText(v.title)}</h3><p>${v.published_at?new Date(v.published_at).toLocaleDateString('id-ID'):'Video YouTube'}</p><button class="btn" onclick="openVideoById('${safeText(v.id||'')}')">▶ Tonton</button></div></article>`;
+}
+function openVideoById(id){const v=allVideos.find(x=>String(x.id)===String(id));if(v)playVideo(v)}
+function renderVideos(target,items,pageSize=24){
+ const el=document.getElementById(target);if(!el)return;
+ const sorted=[...(items||[])].sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0));
+ videoRenderState[target]={items:sorted,shown:Math.min(pageSize,sorted.length),pageSize};
+ el.innerHTML=sorted.length?sorted.slice(0,pageSize).map(videoCard).join(''):'<div class="empty">Belum ada video pada kategori ini.</div>';
+ if(sorted.length>pageSize)el.innerHTML+=`<div class="empty" style="border:0;padding:10px"><button class="btn" onclick="renderMoreVideos('${target}')">Muat Lebih Banyak (${sorted.length-pageSize} tersisa)</button></div>`;
+}
+function renderMoreVideos(target){
+ const state=videoRenderState[target],el=document.getElementById(target);if(!state||!el)return;
+ const next=state.items.slice(state.shown,state.shown+state.pageSize);
+ const oldButton=el.querySelector('.empty button');if(oldButton)oldButton.parentElement.remove();
+ el.insertAdjacentHTML('beforeend',next.map(videoCard).join(''));state.shown+=next.length;
+ if(state.shown<state.items.length)el.insertAdjacentHTML('beforeend',`<div class="empty" style="border:0;padding:10px"><button class="btn" onclick="renderMoreVideos('${target}')">Muat Lebih Banyak (${state.items.length-state.shown} tersisa)</button></div>`);
+}
+function playVideo(v){
+ if(typeof v==='string'){const found=allVideos.find(x=>x.youtube_video_id===v);v=found||{id:'',youtube_video_id:v,title:'Video'}}
+ if(!v?.youtube_video_id)return alert('ID video YouTube tidak tersedia.');
+ currentVideo=v;
+ const hist=JSON.parse(localStorage.getItem('jkt_history')||'[]');
+ localStorage.setItem('jkt_history',JSON.stringify([{id:v.youtube_video_id,title:v.title,date:new Date().toISOString()},...hist.filter(x=>x.id!==v.youtube_video_id)].slice(0,30)));
+ document.getElementById('videoModalTitle').textContent=v.title||'Video';
+ document.getElementById('videoPlayerArea').innerHTML='<div class="notice">Pilih cara menonton: langsung di web atau buka YouTube.</div>';
+ document.getElementById('videoModal').classList.add('open');updateSocialUI();loadComments();
+}
+function closeVideoModal(){document.getElementById('videoModal').classList.remove('open');document.getElementById('videoPlayerArea').innerHTML='';currentVideo=null}
+function watchOnWeb(){if(!currentVideo?.youtube_video_id)return;document.getElementById('videoPlayerArea').innerHTML=`<iframe class="player" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(currentVideo.youtube_video_id)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}
+function watchOnYouTube(){if(!currentVideo?.youtube_video_id)return;window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(currentVideo.youtube_video_id)}`,'_blank','noopener')}
+async function updateSocialUI(){
+ const logged=!!currentProfile;document.getElementById('commentLoginHint').classList.toggle('hidden',logged);document.getElementById('commentForm').classList.toggle('hidden',!logged);const like=document.getElementById('likeBtn');like.disabled=!logged;
+ if(!currentVideo?.id||!sb){document.getElementById('likeCount').textContent='0 suka';return}
+ const {count}=await sb.from('video_likes').select('*',{count:'exact',head:true}).eq('video_id',currentVideo.id);document.getElementById('likeCount').textContent=(count||0)+' suka';
+ if(logged){const {data:{user}}=await sb.auth.getUser();const {data}=await sb.from('video_likes').select('id').eq('video_id',currentVideo.id).eq('user_id',user?.id).maybeSingle();like.classList.toggle('liked',!!data);like.textContent=data?'♥ Disukai':'♡ Suka'}else{like.classList.remove('liked');like.textContent='♡ Suka'}
+}
+async function toggleLike(){if(!currentProfile)return alert('Login terlebih dahulu untuk memberi suka.');if(!currentVideo?.id)return;const {data:{user}}=await sb.auth.getUser();if(!user)return alert('Sesi login tidak valid.');const {data:existing}=await sb.from('video_likes').select('id').eq('video_id',currentVideo.id).eq('user_id',user.id).maybeSingle();const {error}=existing?await sb.from('video_likes').delete().eq('id',existing.id):await sb.from('video_likes').insert({video_id:currentVideo.id,user_id:user.id});if(error)return alert(error.message);updateSocialUI()}
+async function loadComments(){if(!currentVideo?.id||!sb)return;const el=document.getElementById('commentsList');el.innerHTML='<div class="muted">Memuat komentar...</div>';const {data,error}=await sb.from('video_comments').select('id,comment,created_at,user_id').eq('video_id',currentVideo.id).order('created_at',{ascending:false});if(error){el.innerHTML='<div class="empty">Komentar belum tersedia. Jalankan SQL fitur sosial terlebih dahulu.</div>';return}const ids=[...new Set((data||[]).map(x=>x.user_id))];let names={};if(ids.length){const {data:p}=await sb.from('profiles').select('id,username').in('id',ids);(p||[]).forEach(x=>names[x.id]=x.username)}el.innerHTML=(data||[]).length?(data||[]).map(c=>`<div class="comment"><b>${safeText(names[c.user_id]||'Pengguna')}</b><small>${new Date(c.created_at).toLocaleString('id-ID')}</small><p>${safeText(c.comment)}</p></div>`).join(''):'<div class="empty">Belum ada komentar. Jadilah yang pertama!</div>'}
+async function submitComment(){if(!currentProfile)return alert('Login terlebih dahulu.');const input=document.getElementById('commentInput'),comment=input.value.trim();if(!comment||!currentVideo?.id)return;const {data:{user}}=await sb.auth.getUser();if(!user)return alert('Sesi login tidak valid.');const {error}=await sb.from('video_comments').insert({video_id:currentVideo.id,user_id:user.id,comment});if(error)return alert(error.message);input.value='';loadComments()}
+
+async function fetchAllStoreReplays(){
+ const pageSize=1000;
+ let from=0;
+ let all=[];
+ while(true){
+  const {data,error}=await sb.from('store_replays')
+   .select('id,title,member_name,replay_url,thumbnail_url,youtube_video_id,published_at,source_channel,created_at')
+   .order('published_at',{ascending:false})
+   .range(from,from+pageSize-1);
+  if(error) throw error;
+  const rows=data||[];
+  all=all.concat(rows);
+  if(rows.length<pageSize) break;
+  from+=pageSize;
+ }
+ return all;
+}
+
+async function loadPublicData(){
+ if(!sb){document.getElementById('latestVideos').innerHTML='<div class="empty">Masukkan Supabase URL dan Publishable Key pada bagian konfigurasi file index.html.</div>';return}
+ try{
+  const [c,allRows]=await Promise.all([
+   sb.from('youtube_channels').select('*').eq('active',true).order('created_at'),
+   fetchAllStoreReplays()
+  ]);
+  if(c.error){console.error('Gagal memuat youtube_channels:',c.error);allChannels=[];}
+  else allChannels=c.data||[];
+  allVideos=allRows.sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0));
+  document.getElementById('videoCount').textContent=allVideos.length+' video';
+  renderVideos('latestVideos',allVideos.slice(0,12),12);
+  buildDynamicMenus();
+ }catch(error){
+  console.error('Gagal memuat store_replays:',error);
+  document.getElementById('latestVideos').innerHTML='<div class="empty">Gagal memuat video: '+safeText(error.message||String(error))+'</div>';
+  document.getElementById('videoCount').textContent='Gagal memuat';
+ }
+}
+function buildDynamicMenus(){
+ const holder=document.getElementById('dynamicMenus');
+ const defaults=[['replay','▶','REPLAY LIVE JKT48'],['jktv','▣','JKT TV'],['official','★','JKT48 OFFICIAL']];
+ const extras=allChannels.filter(c=>c.category==='custom');
+ holder.innerHTML=defaults.map(([cat,icon,label])=>`<button class="nav" data-category="${cat}" onclick="showCategory('${cat}')">${icon}　${label}</button>`).join('')+
+ extras.map(c=>`<button class="nav" onclick="showChannel('${safeText(c.channel_id)}')">▶　${safeText(c.member_name)}</button>`).join('');
+}
+// IDN Live: pemantauan langsung menggunakan GraphQL IDN (tanpa API key pihak ketiga).
+// Daftar UUID akun berasal dari daftar kanal publik komunitas dan perlu diperbarui bila IDN/JKT48 mengubah akun.
+const IDN_CHANNELS = [
+ ['jkt48_aralie','Aralie','f001ba66-3c51-4849-9afa-13cf74eb1571'],
+ ['jkt48_delynn','Delynn','266ef38a-da00-4d13-ba77-f94da68599ee'],
+ ['jkt48_alya','Alya','74e76417-0353-487f-b9b7-7520c0398e87'],
+ ['jkt48_amanda','Amanda','e8aa0877-684a-4430-8a3b-d96302e53aab'],
+ ['jkt48_christy','Christy','01506e57-d837-4a1e-8dd4-3e99e3489ac8'],
+ ['jkt48_anindya','Anindya','a5c72141-65a3-47be-86ef-1dc1feaab10d'],
+ ['jkt48_virgi','Virgi','147e83c8-f3ac-4680-9141-2f518b4b7810'],
+ ['jkt48_auwia','Auwia','f9500eb4-9d6d-491d-a857-40ca6f862d61'],
+ ['jkt48_lia','Lia','15dfee86-a928-4a15-8c90-6aa21097d0ff'],
+ ['jkt48_lana','Lana','e2af7271-2598-4ee8-8760-68043e671e6d'],
+ ['jkt48_rilly','Rilly','e9170998-f026-4186-bbc5-a17a3b5b2af1'],
+ ['jkt48_erine','Erine','b0e628c8-0b0a-40c7-aa6a-a1c7660c25ce'],
+ ['jkt48_cathy','Cathy','f740e9da-772f-4ae2-8ddd-49f717aacf63'],
+ ['jkt48_elin','Elin','e0ececb4-71d8-4f32-a221-ef21634a746a'],
+ ['jkt48_chelsea','Chelsea','7e9a83b8-4fd8-42ad-b4b6-54c00fbbe28d'],
+ ['jkt48_oniel','Oniel','0078fe3c-8f4d-495b-bb7c-bdb2b98d0598'],
+ ['jkt48_cynthia','Cynthia','4f795073-38c9-4df7-9388-74b83de69801'],
+ ['jkt48_danella','Danella','33139b05-1c43-4b48-bba3-ec960b18b36e'],
+ ['jkt48_daisy','Daisy','b11b0692-d0b8-464c-849a-9e81439a048c'],
+ ['jkt48_olla','Olla','9c32c2bc-f74e-4420-8be8-f4ac863b8064'],
+ ['jkt48_feni','Feni','13f4d35d-f3a7-482e-a593-91d664c7ffcc'],
+ ['jkt48_fiony','Fiony','85482779-8b59-4995-a600-f8a4230c29d8'],
+ ['jkt48_freya','Freya','12addeb8-6ec5-4cea-a3b4-ad86e9bfc8d1'],
+ ['jkt48_fritzy','Fritzy','717109e0-a064-4f15-8187-5c4d46e56a58'],
+ ['jkt48_ella','Ella','b0d1e6c3-d356-4b00-8d00-846e5297693b'],
+ ['jkt48_gendis','Gendis','ab901d82-db49-488c-8d03-da0082ab70e2'],
+ ['jkt48_gita','Gita','82ffac10-ee56-43d0-ad38-ce432384cfe5'],
+ ['jkt48_gracie','Gracie','cae4d972-5f14-4512-9706-37c1802a0541'],
+ ['jkt48_greesel','Greesel','0b6b1a63-a0d6-4f4b-be5a-563a63fe279e'],
+ ['jkt48_giaa','Giaa','3c97d6a6-6fc2-4e2b-b7f6-e94ebe9c3e93'],
+ ['jkt48_eli','Eli','1f119aa1-3482-44b6-9f68-2ad41c8d6743'],
+ ['jkt48_lily','Lily','e25cfed0-757c-424a-9b6e-85d4ef5b5192'],
+ ['jkt48_maira','Maira','7599c984-c466-4962-8c5b-73c1d33d59d9'],
+ ['jkt48_indah','Indah','539f5185-1414-416c-b84d-2ad366b6d60a'],
+ ['jkt48_ekin','Ekin','85f369d7-6525-41c0-94b8-9a56686713eb'],
+ ['jkt48_trisha','Trisha','92d66abb-0171-4a2b-a30d-37ad58359248'],
+ ['jkt48_jemima','Jemima','fe70498c-cb4c-4f98-9ad8-e0bd3fe2c453'],
+ ['jkt48_jessi','Jessi','a9579a29-9203-40c0-9326-9837b8eae6e8'],
+ ['jkt48_lyn','Lyn','73aa1a4d-7482-41be-b28e-25e0b6c7b967'],
+ ['jkt48_kathrina','Kathrina','c3d28bcd-d000-4ccc-a9bf-956853cfa433'],
+ ['jkt48_lulu','Lulu','531d1bc0-ee91-475f-9e9d-098127b8d383'],
+ ['jkt48_marsha','Marsha','e27569d2-0d2a-4cd8-a0a6-ca2da28e0a62'],
+ ['jkt48_michie','Michie','6970e68a-b488-497a-b793-3a735db5e997'],
+ ['jkt48_levi','Levi','35d8f1d5-fd07-4109-9ec5-d202f4baf3c1'],
+ ['jkt48_muthe','Muthe','9f308a8f-29cb-45c0-9df2-6ffd16bc9298'],
+ ['jkt48_nayla','Nayla','e243be19-74b7-435b-8e19-13fc669e0224'],
+ ['jkt48_nachia','Nachia','21a420b0-dd01-4daa-b185-b9020f8bf69d'],
+ ['jkt48_intan','Intan','cbc0bbe1-d6ea-4646-bfcf-24b3a642fa21'],
+ ['jkt48_oline','Oline','a2b5d818-475d-44ce-af52-e99526482aaf'],
+ ['jkt48_raisha','Raisha','728d224e-6ccb-43d2-a029-a0147dc7fdee'],
+ ['jkt48_ribka','Ribka','3cbe26d9-ff3f-4985-bbe1-c4403908124a'],
+ ['jkt48_nala','Nala','8fc7ad64-f7be-492b-97b6-2dae3378dfe2'],
+ ['jkt48_gracia','Gracia','ffbdaf60-9c8c-4897-82ef-fc3e7f6deb9c'],
+ ['jkt48_kimmy','Kimmy','52c5c190-3611-4def-866f-76c32c0b837e']
+];
+let idnRefreshTimer=null, idnLoading=false;
+function renderIdnLive(lives){
+ const el=document.getElementById('idnLiveCards'); if(!el)return;
+ const count=lives.length; document.getElementById('idnNavCount').textContent=count;
+ if(!count){el.innerHTML='<div class="empty live-empty">Belum ada member JKT48 yang terdeteksi sedang live di IDN.</div>';return;}
+ el.innerHTML=lives.map(x=>{
+  const ch=IDN_CHANNELS.find(c=>c[2]===x.uuid)||[];
+  const name=ch[1]||x.name||'Member JKT48';
+  const username=ch[0]||'';
+  const slug=x.slug||'';
+  const liveUrl='https://www.idn.app/'+encodeURIComponent(username);
+  return `<article class="card live-card"><div class="live-avatar">${safeText(name.charAt(0).toUpperCase())}</div><div class="card-body"><h3>${safeText(name)} JKT48</h3><p class="live-meta">● SEDANG LIVE DI IDN</p><button class="btn" onclick="window.open('${liveUrl}','_blank','noopener')">▶ Buka IDN Live</button></div></article>`;
+ }).join('');
+}
+async function loadIdnLive(manual=false){
+ if(idnLoading)return; idnLoading=true;
+ const status=document.getElementById('idnStatus'); if(status)status.textContent='Memeriksa IDN...';
+ try{
+  const fields=IDN_CHANNELS.map((c,i)=>`ch_${i}: getLivestreams(streamerID: "${c[2]}") { slug playback_url status }`).join('\n');
+  const response=await fetch('https://api.idn.app/graphql',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:`query JKT48LiveStatus { ${fields} }`}),cache:'no-store'});
+  if(!response.ok)throw new Error('IDN mengembalikan HTTP '+response.status);
+  const json=await response.json(); if(json.errors?.length)throw new Error(json.errors[0].message||'Respons GraphQL IDN bermasalah');
+  const data=json.data||{}; const lives=[];
+  IDN_CHANNELS.forEach((c,i)=>{const raw=data['ch_'+i];const results=Array.isArray(raw)?raw:(raw?[raw]:[]);results.forEach(result=>{const st=String(result?.status||'').toLowerCase();if(result&&st&&!['offline','ended','finished','not_live','inactive'].includes(st))lives.push({uuid:c[2],slug:result.slug,playback_url:result.playback_url});});});
+  renderIdnLive(lives);
+  if(status)status.textContent=`${lives.length} member live • diperbarui ${new Date().toLocaleTimeString('id-ID')}`;
+ }catch(error){
+  console.warn('IDN live check failed:',error);
+  if(status)status.textContent='Tidak dapat terhubung langsung ke IDN dari browser.';
+  const el=document.getElementById('idnLiveCards');
+  if(el)el.innerHTML=`<div class="live-error">Pemeriksaan live IDN terhalang oleh koneksi/CORS atau perubahan API IDN. Fitur replay tetap berjalan. Coba lagi nanti. <br><small>${safeText(error.message||String(error))}</small></div>`;
+ }finally{idnLoading=false;}
+}
+function startIdnLiveMonitor(){
+ if(idnRefreshTimer)clearInterval(idnRefreshTimer);
+ loadIdnLive(); idnRefreshTimer=setInterval(loadIdnLive,30000);
+}
+
+function toggleRegister(){
+ registering=!registering;
+ document.getElementById('authTitle').textContent=registering?'Daftar pengguna':'Login';
+ document.getElementById('emailField').classList.toggle('hidden',!registering);
+ document.getElementById('authSubmit').textContent=registering?'Daftar':'Login';
+ document.getElementById('authMessage').textContent='';
+}
+async function login(){
+ const username=document.getElementById('authUsername').value.trim();
+ const password=document.getElementById('authPassword').value;
+ const msg=document.getElementById('authMessage');
+ if(!sb){msg.textContent='Konfigurasi Supabase belum diisi.';return}
+ if(!username||!password){msg.textContent='Username dan password wajib diisi.';return}
+ if(registering){
+  const email=document.getElementById('authEmail').value.trim();
+  if(!email){msg.textContent='Email wajib diisi untuk membuat akun.';return}
+  msg.textContent='Mendaftarkan akun...';
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});
+  if(error){msg.textContent=error.message;return}
+  msg.textContent=data.session?'Pendaftaran berhasil. Silakan login.':'Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu login.';
+  return;
+ }
+ msg.textContent='Memeriksa akun...';
+ const {data,error}=await sb.functions.invoke(LOGIN_FUNCTION,{body:{username,password}});
+ if(error||!data?.success){msg.textContent=data?.message||error?.message||'Login gagal.';return}
+ const {error:sessionError}=await sb.auth.setSession(data.session);
+ if(sessionError){msg.textContent='Sesi gagal disimpan: '+sessionError.message;return}
+ currentProfile=data.profile;
+ afterLogin();
+}
+async function afterLogin(){
+ document.getElementById('userLabel').textContent=currentProfile.username;
+ document.getElementById('loginTop').classList.add('hidden');
+ document.getElementById('logoutTop').classList.remove('hidden');
+  document.getElementById('notifWrap').classList.remove('hidden');
+ document.getElementById('ownerNav').classList.toggle('hidden',!(currentProfile.role==='owner'||currentProfile.role==='admin'));
+ showPage('home');await loadPublicData();loadNotifications();subscribeRealtime();
+}
+async function logout(){
+ if(sb)await sb.auth.signOut();
+ currentProfile=null;
+ document.getElementById('userLabel').textContent='';
+ document.getElementById('loginTop').classList.remove('hidden');
+ document.getElementById('logoutTop').classList.add('hidden');
+  document.getElementById('notifWrap').classList.add('hidden');
+ document.getElementById('ownerNav').classList.add('hidden');
+ showPage('home');
+}
+async function addChannel(){
+ if(!currentProfile||!(currentProfile.role==='owner'||currentProfile.role==='admin'))return alert('Akses Owner diperlukan.');
+ const member_name=document.getElementById('chTitle').value.trim();
+ let channel_id=document.getElementById('chId').value.trim();
+ const category=document.getElementById('chCategory').value;
+ if(!member_name||!channel_id)return alert('Nama channel dan YouTube Channel ID wajib diisi.');
+ const match=channel_id.match(/(?:channel\/|[?&]channel_id=)?(UC[a-zA-Z0-9_-]{20,})/);
+ if(match)channel_id=match[1];
+ if(!/^UC[a-zA-Z0-9_-]{20,}$/.test(channel_id))return alert('Masukkan YouTube Channel ID yang valid (diawali UC), bukan URL video.');
+ const {data:{user},error:userError}=await sb.auth.getUser();
+ if(userError||!user)return alert('Sesi login tidak valid. Silakan login kembali.');
+ const {error}=await sb.from('youtube_channels').insert({channel_id,member_name,active:true,category,created_by:user.id});
+ if(error){alert('Gagal menambahkan channel: '+error.message);return}
+ alert('Channel berhasil ditambahkan. Channel akan diproses pada sinkronisasi otomatis berikutnya.');
+ ['chTitle','chId','chDescription'].forEach(x=>document.getElementById(x).value='');
+ await loadPublicData();await loadOwnerData();
+}
+async function loadOwnerData(){
+ if(!sb||!(currentProfile?.role==='owner'||currentProfile?.role==='admin'))return;
+ const [c,v]=await Promise.all([
+  sb.from('youtube_channels').select('*').order('created_at'),
+  sb.from('store_replays').select('id',{count:'exact',head:true})
+ ]);
+ if(c.error){document.getElementById('channelTable').textContent='Gagal memuat channel: '+c.error.message;return}
+ allChannels=c.data||allChannels;
+ document.getElementById('statChannels').textContent=allChannels.length;
+ document.getElementById('statVideos').textContent=v.count??0;
+
+ document.getElementById('channelTable').innerHTML=allChannels.length?`<table><thead><tr><th>Channel</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${allChannels.map(x=>`<tr><td>${safeText(x.member_name)}</td><td>${safeText(x.category||'replay')}</td><td>${x.active?'Aktif':'Nonaktif'}</td><td><button class="ghost" onclick="toggleChannel('${safeText(x.id)}',${!x.active})">${x.active?'Nonaktifkan':'Aktifkan'}</button></td></tr>`).join('')}</tbody></table>`:'Belum ada channel.';
+}
+async function toggleChannel(id,active){
+ if(!currentProfile||!(currentProfile.role==='owner'||currentProfile.role==='admin'))return alert('Akses Owner diperlukan.');
+ const {error}=await sb.from('youtube_channels').update({active}).eq('id',id);
+ if(error){alert('Gagal mengubah status: '+error.message);return}
+ await loadPublicData();await loadOwnerData();
+}
+async function loadNotifications(){
+  if(!sb||!currentProfile)return;
+  const {data,error}=await sb.from('user_notifications').select('id,title,body,video_id,read,created_at').eq('user_id',currentProfile.id).order('created_at',{ascending:false}).limit(30);
+  if(error){console.warn('Notifikasi belum tersedia:',error.message);return}
+  renderNotifications(data||[]);
+}
+function renderNotifications(items){
+  const unread=items.filter(x=>!x.read).length, badge=document.getElementById('notifBadge');
+  badge.textContent=unread>9?'9+':unread;badge.style.display=unread?'grid':'none';
+  document.getElementById('notifList').innerHTML=items.length?items.map(n=>`<div class="notif-item ${n.read?'':'unread'}" onclick="openNotification('${safeText(n.id)}','${safeText(n.video_id||'')}')"><b>${safeText(n.title||'Video baru')}</b><div>${safeText(n.body||'')}</div><small>${new Date(n.created_at).toLocaleString('id-ID')}</small></div>`).join(''):'<div class="muted" style="padding:10px">Belum ada notifikasi.</div>';
+}
+function toggleNotifications(){document.getElementById('notifList').classList.toggle('open')}
+async function openNotification(id,videoId){
+  document.getElementById('notifList').classList.remove('open');
+  if(sb)await sb.from('user_notifications').update({read:true}).eq('id',id);
+  if(videoId){const v=allVideos.find(x=>x.id===videoId);if(v)playVideo(v)}
+  loadNotifications();
+}
+function subscribeRealtime(){
+  if(!sb||realtimeChannel)return;
+  realtimeChannel=sb.channel('replay-live-updates')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'store_replays'},payload=>{
+      const v=payload.new;if(!allVideos.some(x=>String(x.id)===String(v.id))){allVideos=[v,...allVideos].sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0));document.getElementById('videoCount').textContent=allVideos.length+' video';renderVideos('latestVideos',allVideos.slice(0,12),12);}
+      if(currentProfile){loadNotifications();alert('🔔 Video baru tersedia: '+(v.title||'Video baru'))}
+    })
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'user_notifications',filter:`user_id=eq.${currentProfile?.id}`},()=>loadNotifications())
+    .subscribe();
+}
+
+function renderHistory(){
+ const h=JSON.parse(localStorage.getItem('jkt_history')||'[]');
+ document.getElementById('historyList').innerHTML=h.length?h.map(x=>`<article class="card"><div class="card-body"><h3>${safeText(x.title)}</h3><p>${new Date(x.date).toLocaleString('id-ID')}</p><button class="btn" onclick="playVideo('${safeText(x.id)}')">▶ Tonton lagi</button></div></article>`).join(''):'<div class="empty">Belum ada riwayat tontonan.</div>';
+}
+document.querySelector('[data-page="history"]').addEventListener('click',renderHistory);
+(async()=>{
+ if(sb){
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){
+   const {data:profile}=await sb.from('profiles').select('id,role,username').eq('id',session.user.id).maybeSingle();
+   if(profile){currentProfile={...profile,username:profile.username||session.user.user_metadata?.username||session.user.email||'Pengguna'};afterLogin()}else{await sb.auth.signOut()}
+  }
+ }
+ loadPublicData();
+})();
+</script>
+</body>
+</html>
